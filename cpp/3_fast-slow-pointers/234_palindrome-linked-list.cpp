@@ -1,0 +1,94 @@
+/**
+ *
+ * Problem:
+ * Given the head of a Singly LinkedList, write a method to check if the LinkedList
+ * is a palindrome or not. You algorithm should use constant space and the input
+ * LinkedList  once the algorithm is finished. The algorithm should have O(N)
+ * time complexity where N is the number of nodes in the LinkedList.
+ * https://leetcode.com/problems/palindrome-linked-list/
+ *
+ * Example 1:
+ * Input: 2 -> 4 -> 6 -> 4 -> 2 -> null
+ * Output: true
+ *
+ * Example 2:
+ * Input: 2 -> 4 -> 6 -> 4 -> 2 -> 2 -> null
+ * Output: false
+ *
+ * Time: O(n)
+ * Space: O(1)
+ *
+ * @param ListNode* head
+ * @return bool
+ */
+#include "_utils.h"
+#include <iostream>
+
+using namespace std;
+
+bool isPalindromeLinkedList(ListNode* head) {
+  // return true for empty list or single node list
+  if (!head || !head->next) {
+    return true;
+  }
+
+  ListNode* slowPointer = head;
+  ListNode* fastPointer = head;
+  // find middle pointer (`slowPointer` is the middle) O(n/2)
+  while (fastPointer && fastPointer->next) {
+    slowPointer = slowPointer->next;
+    fastPointer = fastPointer->next->next;
+  }
+  // reverse second half of the linked list O(n/2)
+  ListNode* prev = nullptr;
+  ListNode* current = slowPointer;
+  while (current) {
+    ListNode* next = current->next;
+    current->next = prev;
+    prev = current;
+    current = next;
+  }
+  bool result = true;
+  // pointer 1: start from beginning
+  ListNode* startPointer = head;
+  // pointer 2: start from last node (`prev` is the last node now after reverse)
+  ListNode* endPointer = prev;
+  // O(n/2)
+  while (startPointer && endPointer) {
+    if (startPointer->val != endPointer->val) {
+      result = false;
+      /**
+       * We can't return false directly here, because we need to revert the right
+       * half back as the problem description requires (keep linked list as original)
+       */
+      break;
+    }
+    startPointer = startPointer->next;
+    endPointer = endPointer->next;
+  }
+  // reverse second half back O(2/n)
+  current = prev; // last node
+  prev = nullptr;
+  while (current) {
+    ListNode* next = current->next;
+    current->next = prev;
+    prev = current;
+    current = next;
+  }
+
+  return result;
+}
+
+// Test
+int main() {
+  vector<int> arr1 = {2, 4, 6, 6, 4};
+  ListNode* head1 = buildLinkedList(arr1);
+  cout << (isPalindromeLinkedList(head1) ? "true" : "false") << endl; // false
+
+  vector<int> arr2 = {2, 4, 6, 6, 4, 2};
+  ListNode* head2 = buildLinkedList(arr2);
+  cout << (isPalindromeLinkedList(head2) ? "true" : "false") << endl; // true
+  
+  return 0;
+}
+
