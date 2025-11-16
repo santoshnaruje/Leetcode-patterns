@@ -2,8 +2,8 @@
   "name": "leetcode-patterns",
   "version": "1.0.0",
   "main": "index.js",
-  "repository": "git@github.com:PinkyJie/leetcode-patterns.git",
-  "author": "Wenbo Jie <pinkyjie.gn@gmail.com>",
+  "repository": "git@github.com:santoshnaruje/Leetcode-patterns.git",
+  "author": "santosh <santoshnaruje@gmail.com>",
   "license": "MIT",
   "devDependencies": {
     "eslint": "^7.28.0",
